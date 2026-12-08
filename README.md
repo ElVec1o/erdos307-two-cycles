@@ -1,6 +1,6 @@
 # Two-cycles of the arithmetic derivative and Erdős Problem #307
 
-**Version 1.0.0 · 9 December 2026** · [Paper (PDF)](paper/short307.pdf) · [LaTeX source](paper/short307.tex)
+**Version 1.0.0 · 9 December 2026** · [Paper (PDF)](paper/short307.pdf) · [LaTeX source](paper/short307.tex) · DOI [10.5281/zenodo.24987900](https://doi.org/10.5281/zenodo.24987900)
 
 Erdős Problem #307 asks for finite sets of primes P, Q with (Σ 1/p)(Σ 1/q) = 1. **The problem is open.**
 

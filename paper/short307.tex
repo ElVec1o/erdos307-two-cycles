@@ -1,0 +1,447 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Two-cycles of the arithmetic derivative and Erd\H{o}s Problem \#307:\\
+any solution involves at least $61$ primes}
+\author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}}}
+\date{Version 1.0.0\quad 9 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Erd\H{o}s Problem \#307 asks for finite sets of primes $P,Q$ with
+$\bigl(\sum_{p\in P}1/p\bigr)\bigl(\sum_{q\in Q}1/q\bigr)=1$. We record that its solutions are
+exactly the two-cycles of the arithmetic derivative, and prove that any solution has
+$|P\cup Q|\ge 61$ and $\min\bigl(\prod P,\prod Q\bigr)>5.89\times10^{58}$, the final step being
+computer-assisted. The bound $59$ follows from
+an inequality; the exclusion of $59$ is a finite verification, also checked in Lean; the exclusion of
+$60$ is computer-assisted. We also exclude two families of configurations with $61$ primes. We show that a solution in
+which one side has two, three or four primes involves at least $1414$, $209$ or $66$ primes respectively (the middle
+bound improving by one a bound of Qiao), and prove a congruence law modulo $4$. We note some limits on natural
+approaches. The problem remains open.
+\end{abstract}
+
+\section{Introduction}
+The question is recorded by Barbeau \cite{Barbeau1976} and by Erd\H{o}s and Graham
+\cite{ErdosGraham1980}; it is Problem \#307 of \cite{Bloom307}. The arithmetic derivative is defined
+on positive integers by $p'=1$ for primes $p$ and $(mn)'=m'n+mn'$ \cite{Barbeau1961,UA2003}. Whether it
+has a cycle of length two is a question of the same literature \cite{UA2003,Kovic2012}.
+
+A \emph{solution} is a pair $(P,Q)$ as in the abstract, and $\omega(n)$ is the number of distinct
+primes of $n$. Throughout, for a finite set $S$ of primes, $D_S=\prod_{p\in S}p$, $N_S=\sum_{p\in S}D_S/p$ and
+$\sigma(S)=N_S/D_S=\sum_{p\in S}1/p$. For squarefree $m$ we write $\sigma(m)$ for the sum of the
+reciprocals of its primes, so that $m'=m\,\sigma(m)$. Let $p_i$ be the $i$-th prime,
+$T_n=\sum_{i\le n}1/p_i$ and $\Pi_n=\prod_{i\le n}p_i$.
+
+\begin{theorem}\label{thm:main}
+\textup{(Computer-assisted.)} Let $(P,Q)$ be a solution and $U=P\cup Q$. Then $P\cap Q=\varnothing$, $|U|\ge61$,
+$\prod_{p\in U}p\ge\Pi_{61}>6.97\times10^{117}$, and $\min(D_P,D_Q)>5.89\times10^{58}$.
+\end{theorem}
+
+\begin{center}\small
+\begin{tabular}{ll}
+Statement & How it is established\\\hline
+$|U|\ge59$ & proof\\
+$|U|\ge60$ & finite verification; two programs; Lean kernel\\
+$|U|\ge61$ & computer-assisted (Section \ref{sec:60})\\
+two families at $|U|=61$ & computer-assisted, not formalised
+\end{tabular}
+\end{center}
+
+A longer account of this work, with further material, is \cite{Long}. Independent repositories made
+public in late 2026, none refereed at the time of writing, also bear on these bounds. Qiao \cite{Qiao2026} states a
+Lean proof of $|U|\ge61$, of $|U|\ge208$ when one side has at most three primes, and that at $|U|=61$ each side has at
+least five \textup{(}eleven in a later update, see Section~\ref{sec:61}\textup{)}. Royce and Phillips \cite{Royce2026,Phillips2026} state $|U|\ge1414$ for solutions with both products odd.
+
+\section{Structure of solutions}
+\begin{lemma}\label{lem:rig}
+For a finite set $S$ of primes, $\gcd(N_S,D_S)=1$.
+\end{lemma}
+\begin{proof}
+For $p\in S$, every term of $N_S$ except $D_S/p$ is divisible by $p$.
+\end{proof}
+
+\begin{proposition}\label{prop:struct}
+If $\sigma(P)\sigma(Q)=1$ then $N_P=D_Q$, $N_Q=D_P$ and $P\cap Q=\varnothing$.
+\end{proposition}
+\begin{proof}
+Both $N_P/D_P$ and $N_Q/D_Q=D_P/N_P$ are in lowest terms, which gives the two equalities. A prime
+of $P\cap Q$ would divide both $D_P$ and $D_Q=N_P$.
+\end{proof}
+Disjointness was observed by R.~Israel \cite{MO320838}; the equalities were obtained independently by
+Bado \cite{Bado2026}.
+
+\begin{theorem}\label{thm:bridge}
+The pairs $(D_P,D_Q)$ arising from solutions are exactly the pairs $(a,b)$ with $a\ne b$, $a'=b$ and
+$b'=a$.
+\end{theorem}
+\begin{proof}
+If $(P,Q)$ is a solution, Proposition \ref{prop:struct} gives $D_P'=N_P=D_Q$ and $D_Q'=D_P$, and
+$D_P\ne D_Q$ since $\sigma(P)=1$ is impossible by Lemma \ref{lem:rig}.
+
+Conversely let $a'=b$, $b'=a$, $a\ne b$. We show that $a,b$ are squarefree; this is known
+\cite{UA2003}, and we include the argument. Suppose first that $p^p\mid a$, say $a=p^pm$. Then
+$b=a'=p^p(m+m')\ge a$ and $p^p\mid b$, so in the same way $a=b'\ge b$, whence $a=b$. So no $p^p$
+divides $a$ or $b$. If $p^e$ exactly divides $n$ with $1\le e<p$, writing $n=p^em$ gives
+$n'=p^{e-1}(em+pm')$, so $p^{e-1}$ exactly divides $n'$. Hence if $p^e$ exactly divides $a$ with
+$e\ge2$, then $p^{e-2}$ exactly divides $b'=a$, which is impossible. Now $\gcd(a,b)=\gcd(a,a')=1$ by
+Lemma \ref{lem:rig}, and $\sigma(a)\sigma(b)=(b/a)(a/b)=1$.
+\end{proof}
+
+\section{The mass bound}\label{sec:mass}
+\begin{theorem}\label{thm:59}
+Any solution has $|U|\ge59$.
+\end{theorem}
+\begin{proof}
+Here $\sigma(P)\sigma(Q)=1$ and $\sigma(P)\ne1$, so $\sigma(U)=\sigma(P)+\sigma(Q)>2$. But
+$T_{58}<2<T_{59}$.
+\end{proof}
+The observation that $59$ primes are needed to pass $2$ is due to J.~Rosen \cite{MO320838}.
+
+\begin{lemma}\label{lem:min}
+If $|U|\ge n\ge59$ for every solution, then $\min(D_P,D_Q)\ge\sqrt{\Pi_n/T_n}$.
+\end{lemma}
+\begin{proof}
+Let $D_P<D_Q$ and $R=D_PD_Q=\prod U$. Then $D_Q=N_P=\sigma(P)D_P$, so
+$D_P^2=R/\sigma(P)>R/\sigma(U)$. Among sets of $k$ primes, $R/\sigma(U)$ is least for the first $k$
+primes, and $\Pi_k/T_k$ increases with $k$.
+\end{proof}
+
+\begin{proposition}[Parity]\label{prop:parity}
+If one of $D_P,D_Q$ is even, the number of primes of the other is even. If both are odd, then
+$|P|$ and $|Q|$ are odd and $|U|\ge1412$.
+\end{proposition}
+\begin{proof}
+For odd squarefree $n$, $n'\equiv\omega(n)\pmod 2$. This gives the parity statements from
+$a'=b$, $b'=a$. In the all-odd case $\sigma(U)>2$ requires $1412$ odd primes.
+\end{proof}
+Royce and Phillips state the stronger bound $1414$ \cite{Royce2026,Phillips2026}; it amounts to
+excluding $1412$, since $|U|$ is even.
+
+\begin{remark}[Longer cycles]
+The same inequality applies to a cycle of any length \emph{whose members are squarefree}: consecutive
+members are then coprime, so each prime divides at most $\lfloor k/2\rfloor$ of $k$ members; the
+product of the $\sigma$'s of the members is $1$, so their sum is at least $k$, and the union of their
+primes has reciprocal sum at least $k/\lfloor k/2\rfloor\ge2$. For $k\ge3$ we do not
+know that the members of a cycle must be squarefree.
+\end{remark}
+
+\subsection*{Two constraints on every solution}
+\begin{proposition}[A member with few primes]\label{prop:giant}
+Let $(a,b)$ be a two--cycle, $U$ the set of primes of $ab$, $A\in\{a,b\}$ one of the members and
+$k=\omega(A)$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item If $k=2$ then $|U|\ge1414$. If $k=3$ then $|U|\ge70$ \textup{(}improved to $209$ in
+Proposition~\ref{prop:three}\textup{)}.
+\item If $A$ is odd and $k=3,4,5,6,7$ then $|U|\ge686,\,132,\,84,\,69,\,63$ respectively.
+\end{enumerate}
+In particular, if $|U|\le62$ then both members have at least four primes, and an odd member has at
+least eight.
+\end{proposition}
+\begin{proof}
+First, $k\ge2$: a prime member would give the other member the value $1$, whose derivative is $0$. Let $B$ be the other member, so $B=A\,\sigma(A)$, $A=B\,\sigma(B)$ and $\sigma(A)\sigma(B)=1$. In every
+case of the statement $k\le7$, so by Theorem~\ref{thm:59} $B$ has at least $52$ primes and
+$B>10^{90}$. Hence $A=B/\sigma(A)>10^{89}$, and the largest prime $g$ of $A$ satisfies
+$g\ge A^{1/7}>10^{12}$. Let $S$ be the set of the other $k-1$ primes of $A$ and $x=\sigma(S)$. Then
+$\sigma(A)=x+1/g<x+\delta$ with $\delta=10^{-12}$. The primes of $S$ and of $B$ are $|U|-1$ distinct
+primes, whence
+\[ T_{|U|-1}\ \ge\ x+\sigma(B)\ =\ x+\frac1{\sigma(A)}\ >\ x+\frac1{x+\delta}. \]
+Let $y_0$ be the largest value $x$ can take: $1/2$ for $k=2$, $5/6$ for $k=3$, and for odd $A$ the sum
+of the reciprocals of the $k-1$ smallest odd primes. In all cases $0<x\le y_0<0.91$. The function
+$x+1/(x+\delta)=f(x+\delta)-\delta$, with $f(y)=y+1/y$ decreasing on $(0,1)$, is therefore at least
+$f(y_0+\delta)-\delta>f(y_0)-10\,\delta$, since $y_0\ge1/2$ in all these cases.
+The stated bounds are $n+1$, where $n$ is the least integer with $T_n\ge f(y_0)$; the difference
+$f(y_0)-T_{n-1}$ exceeds $6\times10^{-5}$ in every case, so $T_{|U|-1}>f(y_0)-10\,\delta$ forces
+$|U|-1\ge n$.
+\end{proof}
+
+\begin{proposition}[Three primes force $209$]\label{prop:three}
+If one member of a two--cycle has exactly three primes, then $|U|\ge209$.
+\end{proposition}
+\noindent Qiao \cite{Qiao2026} proved $|U|\ge208$ first, in Lean; parity adds the one.
+\begin{proof}
+If that member $A$ is odd, this is Proposition~\ref{prop:giant}\textup{(b)}. Let $A$ be even, $g$ its
+largest prime and $A=2pg$. Put $S=2p$, so that $S'=p+2$, and let $B$ be the other member. Then
+$B=A'=S'g+S$, and since $\gcd(S,S')=1$ \emph{no prime of $S'$ divides $B$}. Also $\omega(B)$ is even,
+by Proposition~\ref{prop:parity}. As in the proof of Proposition~\ref{prop:giant},
+$\sigma(B)>1/(x+\delta)$ with $x=1/2+1/p$ and $\delta=10^{-12}$, and the primes of $B$ avoid $2$, $p$
+and the primes of $p+2$. For $p\ge13$ one has $x\le1/2+1/13$. For $p=3,5,7,11$ the least number of such primes whose reciprocals reach
+$1/(x+\delta)$ is $205$, $262$, $1846$ and $479$; for $p\ge13$, avoiding only $2$, it is at least
+$207$ \textup{(}each by direct summation, with a margin exceeding $10^{-7}$\textup{)}. With $\omega(B)$
+even, $|U|=\omega(B)+3\ge209$.
+\end{proof}
+
+\begin{proposition}[Four primes force $66$]\label{prop:four}
+\textup{(Computer-assisted.)} If one member of a two--cycle has exactly four primes, then $|U|\ge66$.
+\end{proposition}
+\begin{proof}
+An odd member with four primes is covered by Proposition~\ref{prop:giant}\textup{(b)}. Let $A$ be even, $g$ its largest
+prime and $A=dg$ with $d=2pr$, $p<r$. As before $\sigma(B)>1/(\sigma(d)+10^{-12})$; since $B=d'g+d$ and $\gcd(d,d')=1$,
+the primes of $B$ avoid those of $d$ and $d'$; and $\omega(B)$ is even. For the $6{,}728$ pairs of odd primes $p<r$ with
+$p\le60$, $r\le3000$, counting the least number of allowed primes that reach the mass and rounding up to an even number gives
+$\omega(B)+4\ge66$. For $p\le60<3000<r$ use $\sigma(d)\le\frac12+\frac1p+\frac1{3000}$ and exclude only $2,p$, giving
+$|U|\ge72$; for $p>60$ use $\sigma(d)\le\frac12+\frac2{61}$ and exclude only $2$, giving $\omega(B)>500$.
+\end{proof}
+
+\begin{proposition}[A law modulo $4$]\label{prop:onemodfour}
+Let $N$ be an even squarefree integer such that $N'+2N$ is a perfect square. Then the number of primes
+$p\mid N$ with $p\equiv1\pmod4$ is $\equiv2\pmod4$. In particular this holds for $N=ab$ whenever
+$(a,b)$ is a two--cycle with one member even: the number of primes $\equiv1\pmod4$ in $P\cup Q$ is
+$\equiv2\pmod4$.
+\end{proposition}
+\begin{proof}
+Write $N=2M$, let $w=\omega(M)$ and let $t$ be the number of primes of $M$ that are $\equiv3\pmod4$.
+Put $s^2=N'+2N=M+2M'+4M$. Since $M$ is odd and squarefree and each prime $r\mid M$ satisfies
+$r^{-1}\equiv r\pmod 8$, we have $M'\equiv M\sum_{r\mid M}r\pmod8$. For an odd prime $r\mid M$,
+$N'\equiv N/r\pmod r$ and $r\mid N$, so $s^2\equiv N/r\not\equiv0\pmod r$ and
+$\bigl(\tfrac{2M/r}{r}\bigr)=1$. Multiplying over $r$ and using quadratic reciprocity,
+\[ \Bigl(\frac2M\Bigr)=(-1)^{\binom t2}, \]
+the left side being the Jacobi symbol. Next, $M'$ is a sum of $w$ odd numbers, so $M'\equiv w\pmod2$
+and $s$ is odd. Hence $s^2\equiv1$ and $M+2M'\equiv1-4M\equiv5\pmod8$, that is
+$M\bigl(1+2\sum r\bigr)\equiv5\pmod8$. Now $\sum r\equiv w+2t\pmod4$, so
+$M\equiv5(1+2w+4t)\pmod8$. Reducing modulo $4$ and comparing with $M\equiv(-1)^t$ gives
+$t\equiv w\pmod2$. Then $M\pmod8$ is $5,3,1,7$ according as $w\equiv0,1,2,3\pmod4$, so
+$\bigl(\tfrac2M\bigr)=-1,-1,1,1$, and $(-1)^{\binom t2}$ with $t\equiv w\pmod2$ then forces
+$t\equiv w-2\pmod4$ in all four cases. So $w-t$, the number of primes $\equiv1\pmod4$, is
+$\equiv2\pmod4$. For a two--cycle, $N'=a'b+ab'=a^2+b^2$, so $N'+2N=(a+b)^2$.
+\end{proof}
+
+\section{There is no solution with $59$ primes}\label{sec:59}
+For $a'=b$, $b'=a$ and $N=ab$ one has $N'=a'b+ab'=a^2+b^2$, hence
+\begin{equation}\label{eq:squares}
+N'+2N=(a+b)^2,\qquad N'-2N=(a-b)^2 .
+\end{equation}
+Both left-hand sides depend only on $U$.
+
+\begin{proposition}\label{prop:no59}
+No solution has $|U|=59$.
+\end{proposition}
+\begin{proof}
+Since $\sigma(U)>2$ and $T_{60}-1/p<2$ for $p\le167$, every prime up to $167$ lies in $U$; and every $p\in U$ satisfies
+$T_{58}+1/p>2$, hence $p\le787$. Exactly $49{,}961$ sets of $59$ primes have
+reciprocal sum above $2$. For none of them is $N'+2N$ a square. This was verified by two programs
+with different enumeration orders, and is a theorem of the accompanying Lean development
+(\texttt{erdos307\_sixty}), where completeness of the search is proved.
+\end{proof}
+
+\section{There is no solution with $60$ primes}\label{sec:60}
+Let $|U|=60$. The $49{,}961$ sets above are called \emph{bases}. Either $U=S\cup\{q\}$ with $S$ a
+base and $q=\max U$ (the single-tail case), or $\sigma(U\setminus\{\max U\})\le2$ (the pair case).
+
+\subsection{The pair case}
+Write $U=R\cup\{m\}$, $m=\max U$, $D=D_R$. Now $\sigma(R)\ne2$ because $N_R$ is odd and $2D$ is even.
+So
+\[ \max R<m<1/(2-\sigma(R)). \]
+For odd $p\in R$, $N'$ is a nonzero square modulo $p$ by $N'=a^2+b^2$ and $p\mid ab$; and
+$N'=D'm+D\equiv (D/p)\,m \pmod p$. Hence $\bigl(\tfrac mp\bigr)=\bigl(\tfrac{D/p}p\bigr)$. The mass
+condition bounds the elements of $R$ by $1587$ (if $u_1<\dots<u_{60}$ are the elements of $U$ and
+$j\le59$, then $2-\sum_{i<j}1/u_i\le(61-j)/u_j$, so $u_j\le(61-j)/(2-T_{j-1})$, which is largest at
+$j=59$), and there are $18{,}234{,}653$ possible $R$, each
+containing $2$. For none does an odd $m$ in the range satisfy all $58$ conditions
+($2{,}143{,}165{,}628$ pairs $(R,m)$).
+
+\subsection{The single-tail case}
+Let $D=D_S$, $\Sigma=\sigma(S)$ and $A=N_S+2D$. Name $a,b$ so that $q\mid a$, and write $a=q\alpha$,
+$b=\beta$, $\alpha\beta=D$, with $T$ the set of primes of $\alpha$. From $b'=a$ we get
+$\beta'=q\alpha$, and from $a'=b$ we get $\alpha+q\alpha'=\beta$. Multiplying the second by $\alpha$,
+\begin{equation}\label{eq:split}
+\alpha^2+\alpha'\beta'=D,\qquad\text{that is}\qquad
+\sigma(T)\,\bigl(\Sigma-\sigma(T)\bigr)=1-\rho,\quad \rho=\alpha^2/D<1 .
+\end{equation}
+Also \eqref{eq:squares} reads $x^2=Aq+D$, $y^2=Bq+D$ with $x=a+b$, $y=a-b$ and $B=N_S-2D>0$.
+
+\paragraph{A certificate.} If an odd $d$ dividing $A$ or $B$ has Jacobi symbol $(D/d)=-1$, then
+$x^2\equiv D$, respectively $y^2\equiv D \pmod d$, is impossible and $S$ has no tail. For each of $A$
+and $B$ take for $d$ the number itself, each prime factor below $10^6$, and the remaining cofactor.
+All but $7{,}713$ bases are eliminated. (Using $A$ alone would leave $11{,}969$.)
+
+\paragraph{Small $\rho$: $\rho\le2^{-40}$.} Put $x(\rho)=\bigl(\Sigma-\sqrt{\Sigma^2-4+4\rho}\bigr)/2$. By
+\eqref{eq:split}, one of $\sigma(T)$, $\sigma(S\setminus T)$ lies in $[x(2^{-40}),x(0)]$, so it is enough to list the
+sets with sum in that interval; the one of odd size is the candidate for $T$, by Proposition~\ref{prop:parity}. A
+stronger run of the certificate, using further divisors of $A$ and $B$ found by factoring, leaves $3{,}698$ bases,
+all among the $7{,}713$; each elimination is a divisor and a Jacobi symbol, checked by a compiled Lean evaluation. For
+each of the $3{,}698$ bases the sets are listed by a hash join on sums of $\lfloor 2^{62}/p\rfloor$, with a window
+containing the exact one, and \eqref{eq:split} is tested modulo two primes. It never holds. The window endpoints
+matter: $\Sigma-2$ can be as small as $7.1\times10^{-9}$, and our first floating-point endpoints were incomplete on
+$17$ bases; those were redone with endpoints computed to $80$ digits.
+
+\paragraph{Large $\rho$: $\rho>2^{-40}$.} For each of the $7{,}713$ bases: here $q=\sigma(\beta)/\rho<\Sigma\,2^{40}$. For odd
+$p\in S$, reducing $x^2=Aq+D$ gives $x^2\equiv qD/p\not\equiv0\pmod p$, so
+$\bigl(\tfrac qp\bigr)=\bigl(\tfrac{D/p}{p}\bigr)$, a Legendre symbol condition. Let $\ell_1,\dots,\ell_7$ be the smallest
+odd primes of $S$. The program runs through the odd $q$ up to the bound in those residue classes modulo
+$2\ell_1\cdots\ell_7$ that satisfy the seven conditions at $\ell_1,\dots,\ell_7$, and applies the conditions at the
+remaining $51$ odd primes. The $2.27\times10^{13}$ \emph{candidates} are the members of these
+progressions. None satisfies all the conditions.
+
+\subsection{Verification and trust}\label{ssec:trust}
+The searches were run by programs in the repository \cite{Repo} (release 1.77.7); the large-$\rho$ sieve was repeated
+by a second program with identical (empty) results on every base. All the programs were produced in the same project,
+so they are not independent in authorship. The pair case
+was also recomputed by a second implementation and by a compiled Lean evaluation. The eliminations of the stronger
+certificate run, which include those of the first, were checked by a compiled Lean evaluation.
+In Lean, the reductions are checked by the kernel; the pair case, the stronger certificate and the large-$\rho$
+sieve on its $3{,}698$ survivors are evaluated with \texttt{native\_decide}, which trusts the compiler; the small-$\rho$ case is
+\emph{not} formalised. So $|U|\ge61$ is a computer-assisted theorem, not a fully formal one. Qiao
+\cite{Qiao2026} states a fully formal proof; we have read the statement and searched the sources but
+have not compiled it.
+
+Theorem \ref{thm:main} now follows from Proposition \ref{prop:struct}, Theorem \ref{thm:59},
+Proposition \ref{prop:no59}, this section and Lemma \ref{lem:min} with $n=61$.
+
+\section{Part of the case of $61$ primes}\label{sec:61}
+The reduction in this section is due in its main lines to I.~O.~Bado (private communication, 2026).
+Let $|U|=61$, name $a,b$ so that the largest prime $q$ of $ab$ divides $a$, and write $a=qd$, $b=e$.
+The case $d=1$ is impossible, since then $b=a'=1$ and $b'=0$. Put $t=d/d'$, $k=60-\omega(d)$, let $A_1<A_2<\cdots$ be the primes
+dividing neither $d$ nor $d'$, and $S_m=\sum_{i\le m}1/A_i$, $E_m=A_1\cdots A_m$.
+
+\begin{lemma}\label{lem:c1}
+$e=d+qd'$; no prime of $e$ divides $dd'$; $\omega(e)=k$; and $\sigma(e)=t-d^2/(d'e)<t$.
+\end{lemma}
+\begin{proof}
+$e=a'=d+qd'$ and $e'=qd$, so $\sigma(e)=qd/e=d(e-d)/(d'e)$. Coprimality follows from
+$\gcd(a,b)=\gcd(d,d')=1$.
+\end{proof}
+
+\begin{lemma}\label{lem:c2}
+Every prime $\ell\le73$ not dividing $d$ divides $e$, and hence does not divide $d'$.
+\end{lemma}
+\begin{proof}
+$T_{62}-1/73<2<\sigma(U)$ forces $\ell\in U$, and $q\ge283$.
+\end{proof}
+
+\begin{lemma}\label{lem:c3}
+$S_k\ge t_k:=t-d^2/(d'E_k)$. If $S_{k-2}<t_k$ and $C\ge A_{k-2}$ satisfies $S_{k-2}+2/C<t_k$, then at
+most one prime of $e$ is at least $C$.
+\end{lemma}
+\begin{proof}
+$S_k\ge\sigma(e)$ and $e\ge E_k$. If $j\ge2$ primes of $e$ are at least $C$ then
+$\sigma(e)\le S_{k-j}+j/C\le S_{k-2}+2/C<t_k\le\sigma(e)$.
+\end{proof}
+
+\begin{lemma}\label{lem:c4}
+Let $r$ be the largest prime of $e$, $R=e/r$ and $\Delta=dR-d'R'$. Then $r\Delta=d'R+d^2$ and
+$t-\sigma(R)=(1+d^2/(d'R))/r$. If $m$ is the largest prime of $R$ and $d^2/(d'R)<1/m$, then
+$0<t-\sigma(R)<1/m$.
+\end{lemma}
+\begin{proof}
+The equations are $qd=R'r+R$ and $Rr=d+qd'$; eliminate $q$. For the last claim use $r\ge m+1$.
+\end{proof}
+
+\begin{proposition}\label{prop:cores}
+\textup{(Computer-assisted.)} No solution with $|U|=61$ has $d$ in
+$\mathcal F_1=\{d>1 \text{ squarefree},\ \text{primes}\le61,\ \omega(d)\le10\}$ or in
+$\mathcal F_2=\{1<d<2^{58}\text{ squarefree},\ \text{primes}\le47\}$.
+\end{proposition}
+\begin{proof}
+A core is discarded if a prime $\ell\le73$ not dividing $d$ divides $d'$ (Lemma \ref{lem:c2}) or if
+$S_k<t_k$ (Lemma \ref{lem:c3}). For every remaining core the computation
+confirms that $S_{k-2}<t_k$ and, with $C$ just above $2/(t_k-S_{k-2})$, that $C\ge A_{k-2}$, so all primes of $R=e/r$ are below $C$,
+and that $d^2/(d'R)<1/m$. All $R$ in the window of Lemma \ref{lem:c4} are listed by depth-first
+search in integer arithmetic with unit $u=2^{-100}$, with a margin of $1000u$ against a rounding error below $100u$.
+Here $d^2/(d'R)<10^{-18}$, since $d<10^{18}$ and $R$ has more than $40$ distinct primes; so for a solution
+$1/(t-\sigma(R))=r/(1+d^2/(d'R))$ differs from the integer $r$ by less than $10^{-9}$ when $r\le10^9$.
+Every $R$ for which the computed value is within $10^{-6}$ of an integer, or exceeds $10^9$, or lies at the edge of the
+window, is checked in exact arithmetic. In $\mathcal F_1$, $9{,}889$ of
+$199{,}139$ cores need enumeration, giving $4.12\times10^{10}$ sets $R$; in $\mathcal F_2$,
+$1{,}786$ of $32{,}765$, giving $7.8\times10^{9}$. No set gives an integer $r$. The error analysis
+and programs are in \cite{Long,Repo}. This is not formalised.
+\end{proof}
+The proposition says nothing about other cores, and does not settle the case of $61$ primes. Others claim restrictions at
+this level that we have not verified: Royce \cite{Royce2026} that every prime up to $139$ lies in $U$, and Qiao
+\cite{Qiao2026} \textup{(}update of 3 December 2026\textup{)} that each side has at least $11$ primes. If the latter holds,
+it covers the cores of $\mathcal F_1$ with $\omega(d)\le9$.
+
+\section{Limits of some natural approaches}
+\begin{proposition}
+For every $n>59$ there are infinitely many sets $U$ of $n$ primes with $\sigma(U)>2$.
+\end{proposition}
+\begin{proof}
+Add arbitrarily large primes to the first $59$.
+\end{proof}
+So a finite list of supports, as in Section \ref{sec:59}, is not available beyond $59$ without further
+information such as that of Section \ref{sec:60}. Solutions of each size are nevertheless finite in
+number.
+
+\begin{proposition}\label{prop:finite}
+For fixed $m,n$ and rationals $c_1,c_2\ge0$, there are finitely many pairs of sets $A,B$ of integers
+$\ge2$, $|A|=m$, $|B|=n$, with $(c_1+\sum_{A}1/a)(c_2+\sum_B1/b)=1$.
+\end{proposition}
+\begin{proof}
+Induct on $m+n$. With $u=\sum_A1/a$, $v=\sum_B1/b$ the equation is $c_1v+u(c_2+v)=\varepsilon$, where
+$\varepsilon=1-c_1c_2$, and for $m+n\ge1$ a solution forces $\varepsilon>0$. One of the two terms is
+at least $\varepsilon/2$. If it is $u(c_2+v)$, then $v\le n/2$ gives $u\ge\varepsilon/(2c_2+n)$, so
+some $a\in A$ is at most $m(2c_2+n)/\varepsilon$; move it into $c_1$. If it is $c_1v$, some $b\in B$
+is at most $2c_1n/\varepsilon$; move it into $c_2$.
+\end{proof}
+Compare the finiteness of coprime amicable pairs with a bounded number of prime factors
+\cite{Pollack2018}.
+
+\begin{proposition}\label{prop:nofamily}
+Let $p_i(t)$, $q_j(t)$ $(t\in\mathbb N)$ be finitely many prime-valued functions, each constant or
+tending to infinity. If $\bigl(\sum1/p_i(t)\bigr)\bigl(\sum1/q_j(t)\bigr)=1$ for infinitely many $t$,
+all of them are constant.
+\end{proposition}
+\begin{proof}
+Write the two sums as $A+\varepsilon(t)$ and $B+\delta(t)$, with $A,B$ the constant parts. Along the
+good $t$, the limit gives $AB=1$, and then $A\delta+B\varepsilon+\varepsilon\delta=0$ with all terms
+nonnegative.
+\end{proof}
+
+\begin{proposition}\label{prop:nolocal}
+For every $m\ge2$ there are disjoint nonempty sets of primes with $N_P\equiv D_Q$ and
+$N_Q\equiv D_P\pmod m$.
+\end{proposition}
+\begin{proof}
+Take $P=\{r_1\}$, $Q=\{r_2\}$ with distinct primes $r_1\equiv r_2\equiv1\pmod m$, which exist by
+Dirichlet's theorem.
+\end{proof}
+So no single congruence modulus, applied to these two equations alone, can rule out solutions. The
+statement says nothing once conditions such as $|U|\ge61$ are imposed.
+
+\section{Open questions}
+Settle $|U|=61$; decide the all-odd case; and decide the problem. We know no reason that forbids a
+solution.
+
+\paragraph{A heuristic, not a theorem.} Treat the divisibility of $a$ and of $b=a'$ by distinct primes
+as independent, and $b'$ as an integer whose value near $a$ is not otherwise constrained. Then the
+expected number of solutions with $a$ in an interval $[X,eX]$ tends, as $X\to\infty$, to the density
+at $1$ of the limiting distribution of $\sigma(a)\sigma(b)$, where each prime $p$ enters $a$ with
+weight $(p-1)/p^2$, enters $b$ with weight $(1-1/p)/p$ and neither with weight $(1-1/p)^2$ (the
+weights include the squarefree condition and a local factor $p/(p-1)$ for primes of $b$). Importance
+sampling over the primes below $20{,}000$ gives a density of about $10^{-88}$. \emph{If the model is
+accurate}, there are infinitely many solutions, but the first is far too large to write down. The
+independence assumptions are unproved, and parity and other local constraints are ignored.
+
+\paragraph{Use of AI.} This work was carried out with substantial assistance from Anthropic's Claude,
+which contributed to the derivations, the computations, the Lean formalisation and the drafting. The
+research directions came from the author, who is responsible for the contents.
+
+\paragraph{Acknowledgments.} I thank I.~O.~Bado for the reduction used in Section \ref{sec:61} and for
+pointing out errors in an earlier version of \cite{Long}, and the participants of \cite{MO320838}.
+
+\begin{thebibliography}{99}\small
+\bibitem{Bado2026} I.~O.~Bado, \emph{Structural constraints for an Erd\H{o}s unit-fraction problem over primes}, preprint (2026), \texttt{doi:10.13140/RG.2.2.32245.54245}.
+\bibitem{Barbeau1961} E.~J.~Barbeau, \emph{Remarks on an arithmetic derivative}, Canad. Math. Bull. \textbf{4} (1961), 117--122.
+\bibitem{Barbeau1976} E.~J.~Barbeau, \emph{Computer challenge corner: Problem 477}, J. Recreational Math. \textbf{9} (1976/77), 30.
+\bibitem{Bloom307} T.~F.~Bloom, \emph{Erd\H{o}s Problem \#307}, \url{https://www.erdosproblems.com/307}.
+\bibitem{ErdosGraham1980} P.~Erd\H{o}s and R.~L.~Graham, \emph{Old and New Problems and Results in Combinatorial Number Theory}, Monographies de L'Enseignement Math\'ematique \textbf{28}, Geneva, 1980.
+\bibitem{Kovic2012} J.~Kovi\v{c}, \emph{The arithmetic derivative and antiderivative}, J. Integer Seq. \textbf{15} (2012), 12.3.8.
+\bibitem{Long} V.~Bonfioli, \emph{On the equation $n''=n$ and a problem of Erd\H{o}s and Barbeau}, Zenodo, \texttt{doi:10.5281/zenodo.20684626}.
+\bibitem{MO320838} MathOverflow question 320838, 2019, \url{https://mathoverflow.net/questions/320838}.
+\bibitem{Phillips2026} D.~Phillips, \emph{Erd\H{o}s 307}, \url{https://github.com/duggiephresh/erdos-307}, commit 77421b7.
+\bibitem{Pollack2018} P.~Pollack, \emph{On amicable tuples}, Illinois J. Math. \textbf{62} (2018), 225--240.
+\bibitem{Qiao2026} Y.~Qiao, \emph{A Lean proof of the 61-prime lower bound}, \url{https://github.com/YichengQiao/erdos307-lean}, commit 1e73466; update of December 2026, commit 658eb1e.
+\bibitem{Repo} V.~Bonfioli, \emph{erdos307}, \url{https://github.com/ElVec1o/erdos307}.
+\bibitem{Royce2026} J.~A.~Royce, \emph{Erd\H{o}s problem 307}, \url{https://github.com/JA-Royce/erdos-problem-307}, commit 2542728.
+\bibitem{UA2003} V.~Ufnarovski and B.~\AA hlander, \emph{How to differentiate a number}, J. Integer Seq. \textbf{6} (2003), 03.3.4.
+\end{thebibliography}
+\end{document}

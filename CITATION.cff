@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Two-cycles of the arithmetic derivative and Erdős Problem #307: any solution involves at least 61 primes"
+abstract: >-
+  Erdős Problem #307 asks for finite sets of primes P, Q with (sum 1/p)(sum 1/q) = 1. Its solutions are the
+  two-cycles of the arithmetic derivative; any solution has at least 61 primes (computer-assisted, partly
+  formalised); sides with two, three or four primes force 1414, 209 or 66 primes; a congruence law modulo 4.
+  The problem remains open. Not peer reviewed; produced with substantial AI assistance.
+authors:
+  - family-names: Bonfioli
+    given-names: Vico
+version: 1.0.0
+date-released: '2026-12-09'
+type: article
+license: CC-BY-4.0
+repository-code: "https://github.com/ElVec1o/erdos307-two-cycles"
+keywords:
+  - Erdős problems
+  - unit fractions
+  - arithmetic derivative
